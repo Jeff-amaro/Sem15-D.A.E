@@ -2,6 +2,7 @@
 from decimal import Decimal
 
 from django.db import transaction
+from django.shortcuts import get_object_or_404
 from rest_framework import permissions
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
@@ -65,6 +66,8 @@ class OrderDetailView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, pk):
-        """TODO 3: return order_dict only when the order belongs to request.user;
-        otherwise answer exactly as if it did not exist (404)."""
-        raise NotImplementedError("TODO 3: the order is visible only to its owner")
+        """Return the order only to its owner; another user's order is a 404."""
+        order = get_object_or_404(
+            Order.objects.prefetch_related("items"), pk=pk, owner=request.user
+        )
+        return Response(order_dict(order))
