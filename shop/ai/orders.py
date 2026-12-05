@@ -47,5 +47,8 @@ class OrderDetailView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def get(self, request, pk):
-        order = get_object_or_404(Order.objects.prefetch_related("items"), pk=pk)
+        """Return the order only to its owner; another user's order is a 404."""
+        order = get_object_or_404(
+            Order.objects.prefetch_related("items"), pk=pk, owner=request.user
+        )
         return Response(order_dict(order))
