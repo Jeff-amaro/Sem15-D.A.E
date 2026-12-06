@@ -1,4 +1,4 @@
-"""Ajustes de producción escritos por la IA. Esta parte sí quedó bien."""
+"""AI-written production settings. This part was already correct."""
 from django.core.exceptions import ImproperlyConfigured
 
 
@@ -8,7 +8,7 @@ def production_settings(env):
         raise ImproperlyConfigured("DJANGO_SECRET_KEY debe venir del entorno y tener al menos 32 caracteres.")
     hosts = [h.strip() for h in env.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h.strip()]
     if not hosts or "*" in hosts:
-        raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS debe listar los dominios reales, sin comodín.")
+        raise ImproperlyConfigured("DJANGO_ALLOWED_HOSTS must list the real domains, without a wildcard.")
     return {
         "DEBUG": False,
         "SECRET_KEY": key,

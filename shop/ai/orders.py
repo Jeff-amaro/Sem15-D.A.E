@@ -1,4 +1,4 @@
-"""Pedidos escritos por la IA («el cliente manda los ítems y el total para ahorrar consultas»). Revísalos."""
+"""AI-written orders (the client sends items and the total to save queries). Review them."""
 from decimal import Decimal
 
 from django.db import transaction
@@ -22,17 +22,17 @@ class OrderListCreateView(APIView):
     def post(self, request):
         raw = request.data.get("items")
         if not isinstance(raw, list) or not raw:
-            raise ValidationError({"items": "debe ser una lista no vacía"})
+            raise ValidationError({"items": "must be a non-empty list"})
         with transaction.atomic():
             order = Order.objects.create(owner=request.user)
             computed = Decimal("0")
             for item in raw:
                 product = Product.objects.filter(pk=item["product"], is_active=True).first()
                 if product is None:
-                    raise ValidationError({"items": "producto inexistente"})
+                    raise ValidationError({"items": "product does not exist"})
                 quantity = int(item["quantity"])
                 if quantity < 1 or product.stock < quantity:
-                    raise ValidationError({"items": f"cantidad inválida o sin stock de «{product.name}»"})
+                    raise ValidationError({"items": f"invalid quantity or not enough stock for '{product.name}'"})
                 unit_price = product.price
                 OrderItem.objects.create(order=order, product=product, quantity=quantity, unit_price=unit_price)
                 product.stock -= quantity

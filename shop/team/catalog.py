@@ -39,9 +39,9 @@ class ProductListCreateView(APIView):
             price = Decimal(str(request.data.get("price")))
             stock = int(request.data.get("stock", 0))
         except (InvalidOperation, ValueError, TypeError):
-            return Response({"detail": "price y stock deben ser nÃºmeros"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "price and stock must be numbers"}, status=status.HTTP_400_BAD_REQUEST)
         if not name or price <= 0 or stock < 0:
-            return Response({"detail": "datos invÃ¡lidos"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "invalid data"}, status=status.HTTP_400_BAD_REQUEST)
         product = Product.objects.create(
             name=name, description=str(request.data.get("description", "")), price=price, stock=stock
         )

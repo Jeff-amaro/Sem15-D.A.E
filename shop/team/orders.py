@@ -46,7 +46,7 @@ class OrderListCreateView(APIView):
                 if product is None:
                     raise ValidationError({"items": "product does not exist or is retired"})
                 if product.stock < quantity:
-                    raise ValidationError({"items": f"not enough stock for «{product.name}»"})
+                    raise ValidationError({"items": f"not enough stock for '{product.name}'"})
 
                 unit_price = product.price
                 OrderItem.objects.create(

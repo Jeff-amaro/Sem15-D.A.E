@@ -1,4 +1,4 @@
-"""Reseñas escritas por la IA («que los comentarios puedan llevar negritas y enlaces»). Revísalas."""
+"""AI-written reviews (comments were allowed to contain bold text and links). Review them."""
 from django.template import Context, Template
 
 _TEMPLATE = Template(

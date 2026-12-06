@@ -1,4 +1,4 @@
-"""Catálogo escrito por la IA («abre el catálogo al público y agrega búsqueda»). Revísalo."""
+"""AI-written catalog (opens the catalog to the public and adds search). Review it."""
 from decimal import Decimal, InvalidOperation
 
 from django.db.models import Q
@@ -40,9 +40,9 @@ class ProductListCreateView(APIView):
             price = Decimal(str(request.data.get("price")))
             stock = int(request.data.get("stock", 0))
         except (InvalidOperation, ValueError, TypeError):
-            return Response({"detail": "price y stock deben ser números"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "price and stock must be numbers"}, status=status.HTTP_400_BAD_REQUEST)
         if not name or price <= 0 or stock < 0:
-            return Response({"detail": "datos inválidos"}, status=status.HTTP_400_BAD_REQUEST)
+            return Response({"detail": "invalid data"}, status=status.HTTP_400_BAD_REQUEST)
         product = Product.objects.create(
             name=name, description=str(request.data.get("description", "")), price=price, stock=stock
         )
